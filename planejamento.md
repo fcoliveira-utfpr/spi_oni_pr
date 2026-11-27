@@ -110,8 +110,8 @@ associação com as fases do ENOS, caracterizadas pelo ONI.
 - Calcular o SPI-3 e o SPI-12 e caracterizar os eventos de seca e de excesso hídrico (frequência, duração e severidade);
 - Classificar as fases e a intensidade dos eventos ENOS de 1981 a 2020 pelo ONI;
 - Quantificar a associação entre o ONI e o SPI por estação do ano e por defasagem;
-- Estimar a probabilidade de seca e de excesso hídrico condicionada à fase do ENOS e mapeá-la no Paraná, com destaque
-  para a região Oeste.
+- Estimar a probabilidade de seca e de excesso hídrico condicionada à fase do ENOS, mapeá-la no Paraná e compará-la
+  entre as mesorregiões.
 
 ---
 
@@ -122,23 +122,41 @@ arquivos direto do GitHub.
 
 | Arquivo | O que tem |
 |---|---|
-| `estacoes_pr.csv` | Uma linha por pluviômetro: código, município, mesorregião, latitude, longitude, altitude e % de dias preenchidos |
+| `estacoes_pr.csv` | Uma linha por pluviômetro: código, município, mesorregião, latitude, longitude, altitude, dias preenchidos (número e %) e, nas estações em destaque, o nome |
 | `chuva_mensal_pr.csv` | Chuva mensal (mm) de cada estação, 01/1981 a 07/2020, e quantos dias do mês foram preenchidos |
-| `chuva_diaria_destaque.csv` | Chuva diária das estações em destaque do Oeste (usada para aprender) |
+| `chuva_diaria_destaque.csv` | Chuva diária das 20 estações em destaque, duas por mesorregião (usada para aprender) |
 | `oni.csv` | ONI do NOAA/CPC, 1950 em diante: trimestre, ano e anomalia (°C) |
 | `pr_mesorregioes.geojson`, `pr_municipios.geojson` | Limites do IBGE, para os mapas |
 
 **De onde vêm.** Pluviômetros da ANA, do INMET e das redes estaduais usados por Xavier et al. (2022), com as falhas
 diárias preenchidas pela grade BR-DWGD dos mesmos autores. A série de cada estação foi recortada de 01/01/1981 a
 31/07/2020. Só ficaram as estações com a série completa nessa janela e com no máximo 10% dos dias preenchidos:
-**370 estações**, de 27 a 50 por mesorregião (44 no Oeste). A exceção é a estação de Foz do Iguaçu (2554002), que
-termina em 12/2019 e foi mantida por ser uma das estações em destaque.
+**369 estações**, de 27 a 50 por mesorregião.
 O ONI vem do Climate Prediction Center (NOAA/CPC). Os scripts que prepararam os dados estão em `preparacao/` (rodam
 no computador do orientador, com acesso ao Google Earth Engine).
 
-**Estações em destaque (Oeste).** Santa Helena (2454012), Cascavel (2453056), Foz do Iguaçu (2554002) e Mercedes
-(2454015) são usadas nos exemplos e nas figuras de série temporal. Mercedes substitui Marechal Cândido Rondon, do
-projeto, porque nenhuma estação de Marechal cobre 1981–2020; ela fica a 15 km e em altitude parecida. O restante do estado entra nos mapas e nas tabelas por região.
+**Estações em destaque.** O trabalho é feito para o Paraná inteiro, então as estações em destaque também cobrem o
+estado inteiro: **duas por mesorregião**, 20 no total. Em cada mesorregião foram escolhidas as duas estações com
+**menos dias preenchidos** (as que mais têm chuva realmente medida no pluviômetro), em municípios diferentes; no
+empate, a de menor código. Elas são usadas nos exemplos e nas figuras de série temporal; todas as 369 entram nos
+mapas e nas tabelas por mesorregião. Entre parênteses, o código; depois, quantos dias de 1981 a 2020 (14.457 dias)
+foram preenchidos.
+
+| Mesorregião | Estação 1 | Estação 2 |
+|---|---|---|
+| Centro Ocidental | Mamborê (2452040), 3 dias | Juranda (2452033), 4 dias |
+| Centro Oriental | Ponta Grossa (2550003), 2 dias | Jaguariaíva (2449036), 4 dias |
+| Centro-Sul | Pitanga (2451013), 2 dias | Rio Bonito do Iguaçu (2552036), 2 dias |
+| Metropolitana de Curitiba | Rio Branco do Sul (2449063), 4 dias | Cerro Azul (2449008), 8 dias |
+| Noroeste | Planaltina do Paraná (2352048), nenhum dia | Paranavaí (2252027), 2 dias |
+| Norte Central | Maringá (2351045), nenhum dia | Nova Esperança (2352039), 2 dias |
+| Norte Pioneiro | Assaí (2350032), 1 dia | Jundiaí do Sul (2350053), 2 dias |
+| Oeste | Entre Rios do Oeste (2454003), 1 dia | Boa Vista da Aparecida (2553026), 2 dias |
+| Sudeste | Teixeira Soares (2550045), 5 dias | Mallet (2550005), 6 dias |
+| Sudoeste | Mariópolis (2652011), 4 dias | Flor da Serra do Sul (2653019), 6 dias |
+
+Os exemplos dos notebooks usam **Entre Rios do Oeste** (Oeste) e, para comparar, **Maringá** (Norte Central).
+A seleção é feita pelo script `preparacao/montar_dados.py`, não à mão.
 
 ---
 
@@ -194,8 +212,8 @@ chuva = pd.read_csv(DADOS + "chuva_mensal_pr.csv")      # lê o arquivo direto d
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fcoliveira-utfpr/spi_oni_pr/blob/main/notebooks/00_aprendizagem.ipynb)
 
-**Objetivo.** Aprender, com exemplos pequenos e com a chuva de Santa Helena, cada ideia e cada ferramenta que os
-notebooks do TCC usam, antes de rodá-los para o estado inteiro.
+**Objetivo.** Aprender, com exemplos pequenos e com a chuva de Entre Rios do Oeste (uma das estações em destaque),
+cada ideia e cada ferramenta que os notebooks do TCC usam, antes de rodá-los para o estado inteiro.
 
 É **um único notebook**, com um capítulo para cada notebook do TCC. Em cada capítulo há itens **resolvidos** (rode,
 leia e mude os valores) e itens **para pensar e resolver** (responda com código ou com texto).
@@ -228,7 +246,7 @@ fazer um gráfico.
 3. Listas e o laço `for` (chuva acumulada de um mês);
 4. Decisões com `if` (dia chuvoso ou seco, limiar de 1 mm);
 5. Funções (classificar o SPI pelas faixas de McKee);
-6. Tabelas com pandas (chuva diária de Santa Helena) e o primeiro gráfico.
+6. Tabelas com pandas (chuva diária de Entre Rios do Oeste) e o primeiro gráfico.
 
 **Trecho explicado: uma função**
 
@@ -244,7 +262,7 @@ def classe_spi(valor):
 `def` cria uma função: uma receita que recebe um valor e devolve uma resposta com `return`. O `if` / `elif` testa as
 faixas da Tabela 1 do projeto, de cima para baixo, e para na primeira que for verdadeira.
 
-**Entregar.** Os exercícios resolvidos e o gráfico da chuva mensal de Santa Helena em 2019.
+**Entregar.** Os exercícios resolvidos e o gráfico da chuva mensal de Maringá em 2019.
 
 ---
 
@@ -260,7 +278,7 @@ ao longo do ano e entre as regiões.
 1. Lê as estações e faz o mapa do Paraná com as estações coloridas pela mesorregião;
 2. Resume a qualidade: % de dias preenchidos por estação (histograma e mapa);
 3. Calcula a chuva anual média e o regime mensal (normal climatológica 1981–2010) de cada estação;
-4. Compara o regime mensal das mesorregiões e das 4 estações em destaque;
+4. Compara o regime mensal das mesorregiões e das estações em destaque (as duas de cada mesorregião);
 5. Calcula a variabilidade: desvio padrão e coeficiente de variação (CV) de cada mês.
 
 **Trecho explicado: total anual**
@@ -318,7 +336,7 @@ escolha: uma distribuição ruim nas caudas erra justamente as secas e os excess
 3. Avalia cada ajuste pelos testes de Kolmogorov-Smirnov e Anderson-Darling (5%) e pelo critério de informação de
    Akaike (AIC);
 4. Resume: em quantos % dos casos cada distribuição é aprovada e é a melhor; mapa da melhor distribuição por estação;
-5. Mostra, para Santa Helena, o histograma com as 4 curvas por cima (figura do TCC).
+5. Mostra, para Entre Rios do Oeste, o histograma com as 4 curvas por cima (figura do TCC).
 
 **Trecho explicado: ajustar uma distribuição**
 
@@ -337,7 +355,7 @@ p_valor = stats.kstest(dados, "gamma", args=parametros).pvalue
   "bonzinho" demais. O notebook mostra a correção por simulação (Monte Carlo) nas estações em destaque.
 
 **Entregar.** Tabela com a % de aprovação e a % de "melhor ajuste" de cada distribuição, por escala, e a figura de
-Santa Helena.
+Entre Rios do Oeste.
 
 **O que escrever.** Resultados e Discussão, item 1 (ajuste das FDPs). Compare com Blain e Meschiatti (2014) e com
 Oliveira et al. (2025).
@@ -353,11 +371,11 @@ Oliveira et al. (2025).
 **O que o notebook faz.**
 
 1. Calcula o SPI-3 e o SPI-12 de todas as estações;
-2. Confere o resultado com a função `spi` da biblioteca `agrometeorologiapy` (distribuição Gama), em Santa Helena;
+2. Confere o resultado com a função `spi` da biblioteca `agrometeorologiapy` (distribuição Gama), em Entre Rios do Oeste;
 3. Classifica cada mês pelas faixas de McKee et al. (1993);
 4. Identifica os **eventos de seca** (SPI ≤ −1 por pelo menos 1 mês): início, fim, duração, severidade (soma do SPI) e
    pico; o mesmo para os excessos (SPI ≥ +1);
-5. Figura da série do SPI-3 e do SPI-12 das 4 estações em destaque;
+5. Figura da série do SPI-3 e do SPI-12 das 20 estações em destaque (uma linha da figura por mesorregião);
 6. Mapa do SPI nos anos mais secos e mais chuvosos da série, identificados pelo próprio notebook; confira cada um
    com os registros de quebra de safra (DERAL/SEAB).
 
@@ -373,7 +391,8 @@ em qualquer lugar e em qualquer mês.
 
 **O que observar.** A média do SPI de cada estação deve ficar perto de 0 e o desvio padrão perto de 1. Confira.
 
-**Entregar.** Arquivo `spi_pr.csv` gravado no Drive, tabela de eventos de seca das 4 estações e a figura das séries.
+**Entregar.** Arquivo `spi_pr.csv` gravado no Drive, tabela dos eventos de seca e de excesso das 20 estações em
+destaque e a figura das séries.
 
 **O que escrever.** Resultados e Discussão, item 2 (SPI, secas e excessos).
 
@@ -413,9 +432,10 @@ Niñas fortes de 1988/89, 1999/2000 e 2010/11.
 
 *Parte A, visual (estações em destaque):*
 
-1. Série do SPI-3 e do SPI-12 com faixas vermelhas (El Niño) e azuis (La Niña);
-2. Dispersão ONI × SPI-3, um painel por estação do ano;
-3. Mapa de calor da correlação ONI × SPI-3: mês do ano (linhas) × defasagem de 0 a 12 meses (colunas).
+1. Série do SPI-12 com faixas vermelhas (El Niño) e azuis (La Niña), nas 20 estações;
+2. Dispersão ONI × SPI-3, um painel por estação do ano, numa estação de exemplo;
+3. Mapa de calor da correlação ONI × SPI-3: mês do ano (linhas) × defasagem de 0 a 12 meses (colunas), na estação
+   de exemplo e, para a figura do TCC, um painel por mesorregião (média das suas duas estações).
 
 *Parte B, numérica (todas as estações):*
 
@@ -487,12 +507,12 @@ que já tem a formatação da UTFPR e o conteúdo do projeto. Em cada tópico h�
 
 | Após a etapa | Decisão |
 |---|---|
-| 2 | ~~Limite de dias preenchidos e estação de Marechal Cândido Rondon~~ decidido: 10% e Mercedes (2454015) |
+| 2 | ~~Limite de dias preenchidos e estações em destaque~~ decidido: 10% e duas estações por mesorregião, as de menos dias preenchidos |
 | 3 | O que fazer com estações não homogêneas (excluir, manter e anotar) |
 | 4 | Uma distribuição por escala para o estado inteiro ou a melhor de cada estação |
 | 5 | Período de referência do SPI (1981–2010 ou a série inteira) |
 | 7 | Tamanho do bloco do bootstrap; defasagens que entram no texto |
-| 9 | Título definitivo (Paraná ou Oeste do Paraná) e se vira artigo |
+| 9 | ~~Abrangência~~ decidido: Paraná inteiro, com estações em destaque nas 10 mesorregiões. Falta: se vira artigo |
 
 ## Riscos e o que fazer
 
@@ -501,7 +521,7 @@ que já tem a formatação da UTFPR e o conteúdo do projeto. Em cada tópico h�
 | Nenhuma distribuição aprovada em alguns meses | usar a de menor AIC e registrar; discutir a cauda |
 | Correlação fraca no Norte do estado | é esperado (zona de transição); é resultado, não problema |
 | Colab desconecta no meio da Etapa 4 | os resultados são gravados no Drive por estação; rodar de novo pula as prontas |
-| Estações em destaque com ponto de mudança | trocar por uma vizinha da mesma região |
+| Estações em destaque com ponto de mudança | trocar pela próxima da mesma mesorregião na ordem de dias preenchidos |
 
 ## Referências de base
 
